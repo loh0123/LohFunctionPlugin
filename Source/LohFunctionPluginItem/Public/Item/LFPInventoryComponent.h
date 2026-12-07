@@ -458,6 +458,21 @@ public: // InventoryIndex
 
 		return INDEX_NONE;
 	}
+	
+	FORCEINLINE int32 GetSlotItemMaxNum ( const FGameplayTag& SlotTag ) const
+	{
+		for ( int32 Index = 0 ; Index < SlotList.Num ( ) ; Index++ )
+		{
+			if ( SlotList [ Index ].SlotName != SlotTag )
+			{
+				continue;
+			}
+
+			return SlotList [ Index ].GetMaxNum ( );
+		}
+
+		return INDEX_NONE;
+	}
 
 	// Slot Operation
 
@@ -868,6 +883,9 @@ public:
 
 	UFUNCTION ( BlueprintPure, Category = "LFPInventoryComponent | Function" )
 		int32 GetSlotItemNum ( const FGameplayTag& SlotTag ) const;
+	
+	UFUNCTION ( BlueprintPure, Category = "LFPInventoryComponent | Function" )
+		int32 GetSlotItemMaxNum ( const FGameplayTag& SlotTag ) const;
 
 	UFUNCTION ( BlueprintCallable, Category = "LFPInventoryComponent | Function" )
 		bool FindInventoryIndexList ( TArray < FLFPInventoryIndex >& InventoryIndexList, FLFPInventoryItem ItemData, UPARAM ( meta = ( Categories = "Item.SlotName" ) )const FGameplayTagContainer InventorySlotNameList, const int32 MaxListItem = -1 ) const;

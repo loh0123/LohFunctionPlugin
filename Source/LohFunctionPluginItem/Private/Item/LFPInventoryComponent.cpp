@@ -1841,6 +1841,11 @@ int32 ULFPInventoryComponent::GetSlotItemNum ( const FGameplayTag& SlotTag ) con
 	return InventorySlot.GetSlotItemNum ( SlotTag );
 }
 
+int32 ULFPInventoryComponent::GetSlotItemMaxNum ( const FGameplayTag& SlotTag ) const
+{
+	return InventorySlot.GetSlotItemMaxNum ( SlotTag );
+}
+
 bool ULFPInventoryComponent::FindInventoryIndexList ( TArray < FLFPInventoryIndex >& InventoryIndexList, FLFPInventoryItem ItemData, UPARAM ( meta = ( Categories = "Item.SlotName" ) )const FGameplayTagContainer InventorySlotNameList, const int32 MaxListItem ) const
 {
 	if ( CanFindItem ( ItemData ) == false )
